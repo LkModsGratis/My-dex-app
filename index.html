@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Dex App</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#0f172a;
+  color:white;
+}
+
+/* LOADING */
+#loader{
+  position:fixed;
+  inset:0;
+  background:#0f172a;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:999999999;
+}
+
+.spinner{
+  width:90px;
+  height:90px;
+  border:8px solid #334155;
+  border-top:8px solid #22c55e;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin-bottom:20px;
+}
+
+@keyframes spin{
+  100%{
+    transform:rotate(360deg);
+  }
+}
+
+/* HEADER */
+header{
+  width:100%;
+  height:70px;
+  background:#111827;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 20px;
+  border-bottom:2px solid #22c55e;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:999999;
+}
+
+header h1{
+  color:#22c55e;
+  font-size:20px;
+}
+
+.live{
+  background:red;
+  padding:8px 15px;
+  border-radius:20px;
+  font-weight:bold;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  50%{
+    opacity:0.5;
+  }
+}
+
+/* HOME */
+.home-screen{
+  position:fixed;
+  inset:0;
+
+  background:
+  linear-gradient(
+    rgba(0,0,0,0.7),
+    rgba(0,0,0,0.8)
+  ),
+  url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1200');
+
+  background-size:cover;
+  background-position:center;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+  padding:20px;
+  z-index:9999;
+}
+
+.logo{
+  font-size:60px;
+  font-weight:bold;
+  color:#22c55e;
+  margin-bottom:20px;
+}
+
+.home-screen h2{
+  font-size:35px;
+  margin-bottom:15px;
+}
+
+.home-screen p{
+  max-width:700px;
+  font-size:18px;
+  color:#d1d5db;
+  margin-bottom:40px;
+}
+
+/* BOTÕES */
+.enter-btn{
+  color:white;
+  border:none;
+  padding:18px 45px;
+  border-radius:50px;
+  font-size:22px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  margin-top:15px;
+}
+
+.enter-btn:hover{
+  transform:scale(1.05);
+}
+
+/* FUTEMAX */
+.fut-btn{
+  background:#22c55e;
+  box-shadow:0 0 25px rgba(34,197,94,0.5);
+}
+
+/* NETMOVIES */
+.movies-btn{
+  background:#2563eb;
+  box-shadow:0 0 25px rgba(37,99,235,0.5);
+}
+
+/* PLAYER */
+.player{
+  position:fixed;
+  inset:0;
+  display:none;
+  background:black;
+}
+
+iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+/* CONTROLES FIXOS */
+.controls{
+
+  position:fixed;
+
+  bottom:0;
+  left:0;
+
+  width:100%;
+  height:75px;
+
+  background:rgba(15,23,42,0.95);
+
+  backdrop-filter:blur(10px);
+
+  display:flex;
+
+  justify-content:space-around;
+  align-items:center;
+
+  z-index:2147483647;
+
+  border-top:2px solid #22c55e;
+
+}
+
+/* BOTÕES */
+.floating-btn{
+
+  width:55px;
+  height:55px;
+
+  border:none;
+
+  border-radius:50%;
+
+  font-size:22px;
+
+  font-weight:bold;
+
+  color:white;
+
+  cursor:pointer;
+
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+
+}
+
+.back-btn{
+  background:#ef4444;
+}
+
+.home-btn{
+  background:#f59e0b;
+}
+
+.fullscreen-btn{
+  background:#2563eb;
+}
+
+.tv-btn{
+  background:#22c55e;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .logo{
+    font-size:40px;
+  }
+
+  .home-screen h2{
+    font-size:28px;
+  }
+
+  .home-screen p{
+    font-size:16px;
+  }
+
+  .enter-btn{
+    font-size:18px;
+    padding:15px 35px;
+  }
+
+  .floating-btn{
+    width:50px;
+    height:50px;
+    font-size:18px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loader">
+
+  <div class="spinner"></div>
+
+  <h2>Carregando My Dex App...</h2>
+
+</div>
+
+<!-- HEADER -->
+<header id="header">
+
+  <h1>🔥 My Dex App</h1>
+
+  <div class="live">
+    ONLINE
+  </div>
+
+</header>
+
+<!-- HOME -->
+<div class="home-screen" id="homeScreen">
+
+  <div class="logo">
+    MY DEX APP
+  </div>
+
+  <h2>
+    Filmes, Séries e Futebol
+  </h2>
+
+  <p>
+    Assista conteúdo ao vivo diretamente
+    do celular ou Smart TV.
+  </p>
+
+  <!-- FUTEMAX -->
+  <button
+    class="enter-btn fut-btn"
+    onclick="openFutemax()">
+
+    ABRIR FUTEMAX
+
+  </button>
+
+  <!-- NETMOVIES -->
+  <button
+    class="enter-btn movies-btn"
+    onclick="openNetMovies()">
+
+    ABRIR NETMOVIES
+
+  </button>
+
+</div>
+
+<!-- FUTEMAX -->
+<div class="player" id="playerBox">
+
+  <iframe
+    id="player"
+    sandbox="
+      allow-same-origin
+      allow-scripts
+      allow-forms
+      allow-presentation
+      allow-popups
+    "
+    referrerpolicy="no-referrer">
+
+  </iframe>
+
+</div>
+
+<!-- NETMOVIES -->
+<div class="player" id="moviesBox">
+
+  <iframe
+    id="moviesPlayer"
+    sandbox="
+      allow-same-origin
+      allow-scripts
+      allow-forms
+      allow-presentation
+      allow-popups
+    "
+    referrerpolicy="no-referrer">
+
+  </iframe>
+
+</div>
+
+<!-- CONTROLES -->
+<div class="controls" id="controls">
+
+  <!-- VOLTAR -->
+  <button
+    class="floating-btn back-btn"
+    onclick="goBack()">
+
+    ⬅
+
+  </button>
+
+  <!-- HOME -->
+  <button
+    class="floating-btn home-btn"
+    onclick="goHome()">
+
+    🏠
+
+  </button>
+
+  <!-- FULL -->
+  <button
+    class="floating-btn fullscreen-btn"
+    onclick="openFullscreen()">
+
+    🔥
+
+  </button>
+
+  <!-- TV -->
+  <button
+    class="floating-btn tv-btn"
+    onclick="openTV()">
+
+    📺
+
+  </button>
+
+</div>
+
+<script>
+
+// LOADING
+window.onload = function(){
+
+  setTimeout(() => {
+
+    document.getElementById('loader')
+      .style.display = 'none';
+
+  }, 2000);
+
+}
+
+// FUTEMAX
+function openFutemax(){
+
+  document.getElementById('homeScreen')
+    .style.display = 'none';
+
+  document.getElementById('moviesBox')
+    .style.display = 'none';
+
+  document.getElementById('playerBox')
+    .style.display = 'block';
+
+  document.getElementById('player')
+    .src = 'https://futemax.repair/';
+
+}
+
+// NETMOVIES
+function openNetMovies(){
+
+  document.getElementById('homeScreen')
+    .style.display = 'none';
+
+  document.getElementById('playerBox')
+    .style.display = 'none';
+
+  document.getElementById('moviesBox')
+    .style.display = 'block';
+
+  document.getElementById('moviesPlayer')
+    .src = 'https://www.netmovies.com.br/';
+
+}
+
+// HOME
+function goHome(){
+
+  document.getElementById('playerBox')
+    .style.display = 'none';
+
+  document.getElementById('moviesBox')
+    .style.display = 'none';
+
+  document.getElementById('homeScreen')
+    .style.display = 'flex';
+
+}
+
+// VOLTAR
+function goBack(){
+
+  try{
+
+    document.getElementById('player')
+      .contentWindow.history.back();
+
+  }catch(e){}
+
+  try{
+
+    document.getElementById('moviesPlayer')
+      .contentWindow.history.back();
+
+  }catch(e){}
+
+}
+
+// FULLSCREEN
+function openFullscreen(){
+
+  const iframe1 =
+    document.getElementById('playerBox');
+
+  const iframe2 =
+    document.getElementById('moviesBox');
+
+  const element =
+    iframe1.style.display === 'block'
+    ? iframe1
+    : iframe2;
+
+  // ANDROID
+  if(element.requestFullscreen){
+
+    element.requestFullscreen();
+
+  }
+
+  // CHROME MOBILE
+  else if(element.webkitRequestFullscreen){
+
+    element.webkitRequestFullscreen();
+
+  }
+
+  // FIREFOX
+  else if(element.mozRequestFullScreen){
+
+    element.mozRequestFullScreen();
+
+  }
+
+  // EDGE
+  else if(element.msRequestFullscreen){
+
+    element.msRequestFullscreen();
+
+  }
+
+}
+
+// TV
+function openTV(){
+
+  openFullscreen();
+
+  alert(
+    'Abra a transmissão pela Smart TV.'
+  );
+
+}
+
+// BLOQUEAR POPUPS
+window.open = function(){
+
+  return null;
+
+};
+
+</script>
+
+</body>
+</html>
